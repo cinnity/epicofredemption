@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A History of Time - Cosmic Timeline</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>The Epic of Redemption</h1>
+        <p>The Cosmic War of the Divine Council, the Fall of the Gods, and the Reclamation of the Nations</p>
+    </header>
+    <div class="timeline" id="timelineTree"></div>
+
+    <div class="overlay" id="globalOverlay">
+        <div class="modal-card" id="modalCard">
+            <div class="modal-controls">
+                <button class="close-btn" id="closeOverlay">×</button>
+                <button class="speak-icon-btn" id="speakBtn" title="Listen to Passage">
+                    <svg class="speaker-svg" viewBox="0 0 24 24">
+                        <path class="volume-base" d="M3 9v6h4l5 5V4L7 9H3z" />
+                        <path class="volume-waves"
+                            d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" />
+                    </svg>
+                </button>
+            </div>
+
+            <div id="textContainer">
+                <div class="modal-title" id="modalTitle">Passage Title</div>
+                <div class="modal-body" id="modalBody"></div>
+            </div>
+            <div id="imageContainer" style="display: none;">
+                <img id="lightboxImage" src="" alt="Expanded View">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let scriptureDatabase = {};
+        let currentUtterance = null;
+        let preferredVoice = null;
+
+        let textSegments = [];
+        let currentSegmentIndex = 0;
+        let isManuallyPaused = false;
+
+        const overlay = document.getElementById('globalOverlay');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalBody = document.getElementById('modalBody');
+        const lightboxImage = document.getElementById('lightboxImage');
+        const textContainer = document.getElementById('textContainer');
+        const imageContainer = document.getElementById('imageContainer');
+        const closeBtn = document.getElementById('closeOverlay');
+        const speakBtn = document.getElementById('speakBtn');
+
+        function loadVoices() {
+            if (!window.speechSynthesis) return;
+            const voices = window.speechSynthesis.getVoices();
+            preferredVoice = voices.find(v =>
+                v.name.toLowerCase().includes('david') ||
+                v.name.toLowerCase().includes('male') ||
+                v.name.toLowerCase().includes('google uk english male')
+            ) || voices[0];
+        }
+
+        if (window.speechSynthesis) {
+            loadVoices();
+            if (window.speechSynthesis.onvoiceschanged !== undefined) {
+                window.speechSynthesis.onvoiceschanged = loadVoices;
+            }
+        }
+
+        // Parallel Fetch Operations: Simultaneously query timeline configs and verse components
+        Promise.all([
+            fetch('timelineData.json').then(res => res.json()),
+            fetch('scriptureData.json').then(res => res.json())
+        ])
+            .then(([timelineData, scriptureData]) => {
+                scriptureDatabase = scriptureData;
+                renderTimeline(timelineData.acts);
+            })
+            .catch(error => console.error("Error loading decoupled operational JSON engines:", error));
+
+        function renderTimeline(acts) {
+            const tree = document.getElementById('timelineTree');
+            acts.forEach(act => {
+                const container = document.createElement('div');
+                container.className = `container ${act.side}`;
+                let buttonsHTML = '';
+                act.passages.forEach(p => {
+                    buttonsHTML += `<button class="scripture-btn" data-passage="${p.key}">${p.label}</button>`;
+                });
+
+                container.innerHTML = `
+                    <div class="content">
+                        <div class="img-wrapper">
+                            <img src="${act.image}" alt="${act.title}" class="timeline-img">
+                            <div class="expand-indicator">
+                                <svg viewBox="0 0 24 24"><path d="M21 11V5h-6v2h4v4h2zm-4 8h-4v2h6v-6h-2v4zM9 21v-2H5v-4H3v6h6zm-4-14h4V5H3v6h2V7z"/></svg>
+                            </div>
+                        </div>
+                        <div class="text-card-body">
+                            <h2>${act.title}</h2>
+                            <p>${act.description}</p>
+                            <div class="btn-group">${buttonsHTML}</div>
+                        </div>
+                    </div>
+                `;
+                tree.appendChild(container);
+            });
+            setupEventListeners();
+        }
+
+        function setupEventListeners() {
+            document.querySelectorAll('.scripture-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    stopAudioPlayback();
+                    const passageKey = btn.getAttribute('data-passage');
+                    const data = scriptureDatabase[passageKey];
+                    if (data) {
+                        overlay.classList.remove('image-mode');
+                        imageContainer.style.display = "none";
+                        textContainer.style.display = "block";
+                        speakBtn.style.display = "flex";
+                        modalTitle.innerText = data.title;
+
+                        let textLinesHTML = '';
+                        textSegments = [];
+
+                        data.verses.forEach(v => {
+                            textLinesHTML += `<p style="margin-bottom:14px;"><sup style="color:var(--accent-gold); margin-right:6px; font-weight:bold; font-size: 0.85rem;">${v.v}</sup> ${v.t}</p>`;
+
+                            const sentences = v.t.match(/[^.!?]+[.!?]+(\s|$)/g) || [v.t];
+                            sentences.forEach(sentence => {
+                                const cleanSentence = sentence.trim();
+                                if (cleanSentence.length > 0) textSegments.push(cleanSentence);
+                            });
+                        });
+
+                        modalBody.innerHTML = textLinesHTML;
+
+                        currentSegmentIndex = 0;
+                        isManuallyPaused = false;
+                        overlay.classList.add('active');
+
+                        playCurrentSegment();
+                    }
+                });
+            });
+
+            document.querySelectorAll('.img-wrapper').forEach(wrapper => {
+                wrapper.addEventListener('click', () => {
+                    stopAudioPlayback();
+                    const img = wrapper.querySelector('.timeline-img');
+                    overlay.classList.add('image-mode');
+                    textContainer.style.display = "none";
+                    speakBtn.style.display = "none";
+                    imageContainer.style.display = "block";
+                    lightboxImage.src = img.src;
+                    lightboxImage.alt = img.alt;
+                    overlay.classList.add('active');
+                });
+            });
+
+            speakBtn.addEventListener('click', () => {
+                if (window.speechSynthesis.speaking && !isManuallyPaused) {
+                    isManuallyPaused = true;
+                    if (window.speechSynthesis) window.speechSynthesis.cancel();
+                    updateSpeakIconState(false);
+                } else if (isManuallyPaused) {
+                    isManuallyPaused = false;
+                    playCurrentSegment();
+                } else {
+                    currentSegmentIndex = 0;
+                    isManuallyPaused = false;
+                    playCurrentSegment();
+                }
+            });
+        }
+
+        function playCurrentSegment() {
+            if (currentSegmentIndex >= textSegments.length) {
+                updateSpeakIconState(false);
+                return;
+            }
+
+            if (window.speechSynthesis) window.speechSynthesis.cancel();
+
+            currentUtterance = new SpeechSynthesisUtterance(textSegments[currentSegmentIndex]);
+
+            if (preferredVoice) currentUtterance.voice = preferredVoice;
+            currentUtterance.rate = 0.82;
+            currentUtterance.pitch = 0.5;
+
+            currentUtterance.onend = () => {
+                if (!isManuallyPaused) {
+                    currentSegmentIndex++;
+                    playCurrentSegment();
+                }
+            };
+
+            currentUtterance.onerror = (e) => {
+                if (!isManuallyPaused) {
+                    updateSpeakIconState(false);
+                }
+            };
+
+            window.speechSynthesis.speak(currentUtterance);
+            updateSpeakIconState(true);
+        }
+
+        function updateSpeakIconState(isPlaying) {
+            if (isPlaying) {
+                speakBtn.classList.add('playing');
+            } else {
+                speakBtn.classList.remove('playing');
+            }
+        }
+
+        function stopAudioPlayback() {
+            isManuallyPaused = false;
+            textSegments = [];
+            currentSegmentIndex = 0;
+            if (window.speechSynthesis) {
+                window.speechSynthesis.cancel();
+            }
+            currentUtterance = null;
+        }
+
+        closeBtn.addEventListener('click', () => { overlay.classList.remove('active'); stopAudioPlayback(); });
+        overlay.addEventListener('click', (e) => { if (e.target === overlay) { overlay.classList.remove('active'); stopAudioPlayback(); } });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { overlay.classList.remove('active'); stopAudioPlayback(); } });
+    </script>
+</body>
+
+</html>

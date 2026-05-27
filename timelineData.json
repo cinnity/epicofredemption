@@ -1,0 +1,233 @@
+{
+    "acts": [
+        {
+            "id": 1,
+            "side": "left",
+            "title": "I. The Ancient of Days",
+            "image": "images/the_beginning.png",
+            "description": "<p>Before the beginning...</p><p>There was God, the Ancient of Days.</p><p>With Him in the heavenly realms were the sons of God (bene Elohim), created spiritual beings.</p><p>It was these lesser Elohim that God addressed when He said 'Let us make man in our image'.</p>",
+            "passages": [
+                {
+                    "key": "daniel7",
+                    "label": "Daniel 7"
+                },
+                {
+                    "key": "1kings22",
+                    "label": "1 Kings 22"
+                },
+                {
+                    "key": "psalm82",
+                    "label": "Psalm 82"
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "side": "right",
+            "title": "II. The Edenic Fracture",
+            "image": "images/the_fall.png",
+            "description": "<p>Then in the beginning, God made man, to tend creation in fellowship with Him and the Sons of God.</p><p>Not long after, one of the lesser Elohim, in a tragic exercise of free will, broke ranks with The Lord and His plan for man's co-rule over creation.</p><p>He deceived the woman into believing she would \"become like God\" by eating forbidden fruit. She sold the man that lie.</p><p>Mankind was expelled from the garden of God and condemned to eventual death. Decay set upon all creation.</p>",
+            "passages": [
+                {
+                    "key": "genesis3",
+                    "label": "Genesis 3"
+                },
+                {
+                    "key": "2cor11",
+                    "label": "2 Corinthians 11:3"
+                },
+                {
+                    "key": "john8",
+                    "label": "John 8:44"
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "side": "left",
+            "title": "III. The Rebellion of the Watchers",
+            "image": "images/Mount_Hermon_Qalaat_al-Jandal.png",
+            "description": "Outside the garden, mankind expanded as sons and daughters were born to them.</p><p>Some of the sons of God (bene Elohim) were enticed by the beauty of the daughters of men.</p><p>Abandoning their positions of authority, they descended upon <a href='https://www.google.com/maps/place/Mt+Hermon/@33.4161617,35.8570262,3a,75y,90t/data=!3m8!1e2!3m6!1sCIHM0ogKEICAgICmk8G3-AE!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgps-cs-s%2FAPNQkAFgpwsvO1e4eftH2f_q3JenH6unqAuQdjHdKhYDAvyfGwDEaSjTVFDyAhUGOUqVKk5w6LBpIC4Pv2HaQu0FKHqkSmpIzwGUR7YBESipQQyXS5ffh1PeQKSv1TDjWvwoQrcM-6G3yw%3Dw203-h298-k-no!7i1285!8i1888!4m7!3m6!1s0x151ecd91a572dacf:0xf441909454c86f52!8m2!3d33.4161617!4d35.8570262!10e5!16zL20vMDF0eGJ4?entry=ttu&g_ep=EgoyMDI2MDUyMC4wIKXMDSoASAFQAw%3D%3D' target='_blank' class='geo-link'>Mount Hermon</a> and took wives as they pleased of the daughters of men.</p><p>This union gave rise to hybrids - giant Nephilim; an amalgam of human and spirit beings. God's order was breached and evil spread upon the face of the earth.</p>",
+            "passages": [
+                {
+                    "key": "genesis6",
+                    "label": "Genesis 6:1-4"
+                },{
+                    "key": "daniel4",
+                    "label": "Daniel 4"
+                },
+                {
+                    "key": "1peter2",
+                    "label": "1 Peter 2:4"
+                }
+            ]
+        },
+        {
+            "id": 4,
+            "side": "right",
+            "title": "IV. The Cataclysmic Reset",
+            "image": "images/the_flood.png",
+            "description": "<p>The rebellious sons of God, these 'watchers' were condemned and imprisoned in the Abyss (Tartarus) to await their final judgement.</p><p>To God's grief, evil appeared to be on man's mind all the time.</p><p>So The Lord, opening the flood gates of heaven, wiped out man and Nephilim alike.</p><p>He purposed to start over with Noah and renewed to him, the mandate to repopulate the earth.</p>",
+            "passages": [
+                {
+                    "key": "jude1",
+                    "label": "Jude 1:6"
+                },{
+                    "key": "genesis6_5",
+                    "label": "Genesis 6:5-22"
+                }
+            ]
+        },
+        {
+            "id": 5,
+            "side": "left",
+            "title": "V. The Rebellion & Disinheritance at Babel",
+            "image": "images/the_tower.png",
+            "description": "<p>Yet sin persisted.</p><p>Men gathered in the plain of Shinar to build a tower towards heaven — an altar of their own making to grant them access to the heavenly realms.</p><p>To stop them, God confused their language, ground the work to a halt, and disinherited the nations.</p><p>He assigned them to the lesser Elohim according to \"the number of the sons of God\", and pursued a different course to bring mankind back unto Himself.</p>",
+            "passages": [
+                {
+                    "key": "genesis11",
+                    "label": "Genesis 11"
+                },
+                {
+                    "key": "deuteronomy32",
+                    "label": "Deuteronomy 32:8"
+                },
+                {
+                    "key": "micah4",
+                    "label": "Micah 4:5"
+                },{
+                    "key": "acts14",
+                    "label": "Acts 14:16"
+                }
+            ]
+        },
+        {
+            "id": 6,
+            "side": "right",
+            "title": "VI. The Promise of a New Nation",
+            "image": "images/the_call.png",
+            "description": "<p>Mankind did not fare well under the reign of the gods to which they were assigned. And Yahweh found these gods, or at least some of them, wanting.</p><p>So Yahweh purposed to start over, again.</p>With an old man from Ur of the Chaldeans who did not doubt when God told him he could still have a child with his wife, even though they were way past child-bearing age.</p> This imperfect old man became a friend of God and a father of nations.</p><p>And through him, whose body was 'as good as dead,' God initiates the plan to redeem the nations he had disinherited.",
+            "passages": [
+                {
+                    "key": "psalm82",
+                    "label": "Psalm 82"
+                },{
+                    "key": "genesis12",
+                    "label": "Genesis 12"
+                },
+                {
+                    "key": "romans4",
+                    "label": "Romans 4:18-22"
+                }
+            ]
+        },
+        {
+            "id": 7,
+            "side": "left",
+            "title": "VII. Into Egypt",
+            "image": "images/parting_the_sea.png",
+            "description": "<p>Jacob, Abraham's flawed grandson wrestles with God, and 'wins' a new name and a new destiny, becomes the father of the 12 patriarchs of Israel.</p><p>His other sons, jealous of their brother Joseph, sell him into slavery in Egypt where he thrives through trial ultimately becoming their deliverer and bringing the whole family to Egypt.</p><p>The descendants of Jacob expand in Egypt to the chagrin of their hosts who turn murderously hostile.</p><p>With 'an outstretched hand' through Moses, God leads them out of Egypt, towards the promised land.</p>",
+            "passages": [
+                {
+                    "key": "micah5",
+                    "label": "Micah 5:2"
+                }
+            ]
+        },
+        {
+            "id": 8,
+            "side": "right",
+            "title": "VIII. Out of Egypt",
+            "image": "images/moses_on_sinai.png",
+            "description": "<p>Four hundred years to the day, Yahweh leads them out with signs and wonders, bears with their grumbling and stumbling.</p><p>When they resort to idolatory, He considers destroying them and starting over with Moses, but yeilding to entreaty, only withdraws from them, yet offering an angel to see them into the promised land.</p><p>On the cusp of entering the promised land, and intimidated by reports of giants, most of them doubt God, pine for the enslavement of Egypt.</p>",
+            "passages": [
+                {
+                    "key": "micah5",
+                    "label": "Micah 5:2"
+                }
+            ]
+        },
+        {
+            "id": 9,
+            "side": "left",
+            "title": "IX. Towards the Promised Land",
+            "image": "images/captain_of_hosts.png",
+            "description": "<p>They incur the wrath of God, are sentenced to 40 more years of wandering the desert so that the doubting and faithless generation die out.</p><p>At the end of that time, in fulfillment of His promise to Moses, the Lord sends the Commander of His Army to Joshua, in preparation for the battle of Jericho</p><p> Now they are set for the holy war to reclaim sacred ground from the spiritual opposition and their Nephilim/Anakim hybrid proxies.</p>",
+            "passages": [
+                {
+                    "key": "joshua5",
+                    "label": "Joshua 5:13 - 15"
+                }
+            ]
+        },
+        {
+            "id": 10,
+            "side": "right",
+            "title": "X. Into the Promised Land",
+            "image": "images/jericho_falls.png",
+            "description": "<p>With God's help, through many battles, they prevail over their foes, drive out their enemies and reclaim the promised territory.</p><p>They drive out most of the nations under aberrant gods with their 'detestable practices'.</p><p>Yahweh's new nation started with and through Abraham now has corresponding territory, one that was promised to Abraham and his decendants</p>",
+            "passages": [
+                {
+                    "key": "galatians3",
+                    "label": "Galatians 3:28"
+                },
+                {
+                    "key": "micah5",
+                    "label": "Micah 5:2"
+                }
+            ]
+        },
+        {
+            "id": 11,
+            "side": "left",
+            "title": "XI. The People of God",
+            "image": "images/the_temple.png",
+            "description": "<p>Now the people of God are on Holy Ground, He purposes to teach them His ways, laying out detailed instructions to guide their conduct.</p><p>He requires absolute fidelity in their relationship to Him and justice and fairness, towards one another particularly towards the people on the margins.</p><p>Now and again, they are enticed by the peoples of the nations, and their gods incurring Yahwehs wrath.</p>",
+            "passages": [
+                {
+                    "key": "galatians3",
+                    "label": "Galatians 3:28"
+                },
+                {
+                    "key": "micah5",
+                    "label": "Micah 5:2"
+                }
+            ]
+        },
+        {
+            "id": 12,
+            "side": "right",
+            "title": "XI. The People of God",
+            "image": "images/the_temple.png",
+            "description": "<p>Wanting to be like the people around them, they ask for a King inspite of Yahweh's warnings about the consequences.</p><p>This and the allure of the ways of the surrounding nations, given to other gods began a cycle of infidelity, repentance and more infidelity</p><p>Back and forth they went, from good (God-fearing) to bad kings and the prophets who would deliver Yahwehs warning.</p><p>Until God gives up on them, sends them out of His providence, into exile</p>",
+            "passages": [
+                {
+                    "key": "galatians3",
+                    "label": "Galatians 3:28"
+                },
+                {
+                    "key": "micah5",
+                    "label": "Micah 5:2"
+                }
+            ]
+        },
+        {
+            "id": 13,
+            "side": "left",
+            "title": "XII. Into Babylon",
+            "image": "images/the_temple.png",
+            "description": "<p>But God's plan the whole time was the reconciliation and restoration of the disinherited nations. He purposes to reclaim them from the lesser Elohim to which they were assigned. Many, even of those who followed Him did not understand this plan and purpose.</p><p>The mystery later revealed to Paul: those once disinherited and left to their own ways are brought back via a new covenant where Christ is all in all. \"Whose goings forth are from long ago, from the days of eternity. He will give them up until she who is in labor has borne a child...\"</p>",
+            "passages": [
+                {
+                    "key": "galatians3",
+                    "label": "Galatians 3:28"
+                },
+                {
+                    "key": "micah5",
+                    "label": "Micah 5:2"
+                }
+            ]
+        }
+    ]
+}
