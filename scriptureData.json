@@ -29,10 +29,22 @@
   "1kings22": {
     "title": "1 Kings 22:19-22 (The Divine Council & The Lying Spirit)",
     "verses": [
-      { "v": 19, "t": "Micaiah said, 'Therefore hear Yahweh's word. I saw Yahweh sitting on his throne, and all the army of heaven standing by him on his right hand and on his left hand.'" },
-      { "v": 20, "t": "Yahweh led them out to entice Ahab, that he may go up and fall at Ramoth Gilead...'" },
-      { "v": 21, "t": "A spirit came forward and stood before Yahweh, and said, 'I will entice him.'" },
-      { "v": 22, "t": "Yahweh said to him, 'How?' He said, 'I will go out and be a lying spirit in the mouth of all his prophets.' Yahweh said, 'You will entice him, and will also prevail. Go out and do so.'" }
+      {
+        "v": 19,
+        "t": "Micaiah said, 'Therefore hear Yahweh's word. I saw Yahweh sitting on his throne, and all the army of heaven standing by him on his right hand and on his left.'"
+      },
+      {
+        "v": 20,
+        "t": "Yahweh said, 'Who will entice Ahab, that he may go up and fall at Ramoth Gilead?' One said one thing, and another said another."
+      },
+      {
+        "v": 21,
+        "t": "A spirit came forward and stood before Yahweh, and said, 'I will entice him.'"
+      },
+      {
+        "v": 22,
+        "t": "Yahweh said to him, 'How?' He said, 'I will go out and be a lying spirit in the mouth of all his prophets.' Yahweh said, 'You will entice him, and will also prevail. Go out and do so.'"
+      }
     ]
   },
   "psalm82": {
